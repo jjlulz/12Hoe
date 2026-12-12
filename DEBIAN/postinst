@@ -1,0 +1,14 @@
+#!/bin/sh
+SUPPORT="/Library/Application Support/26Home"
+mkdir -p "$SUPPORT/IconPacks"
+if [ -d "$SUPPORT/SolidGlass" ] && [ ! -d "$SUPPORT/IconPacks/SolidGlass" ]; then
+    cp -a "$SUPPORT/SolidGlass" "$SUPPORT/IconPacks/SolidGlass"
+fi
+chmod -R u=rwX,go=rX "$SUPPORT" 2>/dev/null
+chown -R mobile:mobile "$SUPPORT" 2>/dev/null
+# Reset kill-switch and stale caches from other builds
+mkdir -p /var/mobile/Library/26Home
+chown mobile:mobile /var/mobile/Library/26Home 2>/dev/null
+rm -f /var/mobile/Library/26Home/DISABLE
+rm -rf /var/mobile/Library/Caches/ngkhoi.26home.icons 2>/dev/null
+exit 0

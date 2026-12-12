@@ -1,0 +1,10 @@
+Package: com.ngkhoi.26home.ios12port
+Name: 26Home (iOS 12)
+Depends: mobilesubstrate, preferenceloader, firmware (>= 12.0)
+Conflicts: com.ngkhoi.26home
+Version: 1.2.0-ios12.1
+Architecture: iphoneos-arm
+Description: iOS 26 style icon customization (icons only) for iOS 12.
+Maintainer: community port
+Author: ngkhoi (original), iOS 12 port
+Section: Tweaks
