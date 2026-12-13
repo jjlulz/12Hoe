@@ -39,9 +39,12 @@ jobs:
 
       - name: Fix Debian script permissions
         run: |
-          chmod 755 DEBIAN/postinst
-          if [ -f DEBIAN/postrm ]; then
-            chmod 755 DEBIAN/postrm
+          if [ -f layout/DEBIAN/postinst ]; then
+            chmod 755 layout/DEBIAN/postinst
+          fi
+
+          if [ -f layout/DEBIAN/postrm ]; then
+            chmod 755 layout/DEBIAN/postrm
           fi
 
       - name: Build
