@@ -1,6 +1,6 @@
 #import "Headers.h"
 
-#define DOMAIN CFSTR("com.ngkhoi.26home")
+#define PREFS_DOMAIN CFSTR("com.ngkhoi.26home")
 
 BOOL g_tweakEnabled = YES;
 NSString *g_iconStyle = @"Default";
