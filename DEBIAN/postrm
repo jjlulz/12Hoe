@@ -1,3 +1,0 @@
-#!/bin/sh
-rm -rf /var/mobile/Library/Caches/ngkhoi.26home.icons 2>/dev/null
-exit 0
