@@ -1,33 +1,45 @@
+
 name: Build 26Home12
+
 on:
   push:
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: macos-latest
+
     strategy:
       fail-fast: false
       matrix:
         archs: ["arm64", "arm64e"]
+
     steps:
       - uses: actions/checkout@v4
+
       - name: Theos
         uses: actions/checkout@v4
         with:
           repository: theos/theos
           path: theos
           submodules: recursive
+
       - name: SDKs
         run: |
           curl -L https://github.com/theos/sdks/archive/master.zip -o sdks.zip
-          unzip -q sdks.zip && mkdir -p theos/sdks && mv sdks-master/*.sdk theos/sdks/
+          mkdir -p sdks-extracted theos/sdks
+          ditto -x -k sdks.zip sdks-extracted
+          mv sdks-extracted/sdks-master/*.sdk theos/sdks/
+
       - name: Tools
         run: |
           brew install ldid make
           echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
           echo "THEOS=$GITHUB_WORKSPACE/theos" >> $GITHUB_ENV
+
       - name: Build
         run: make package FINALPACKAGE=1 ARCHS="${{ matrix.archs }}"
+
       - uses: actions/upload-artifact@v4
         with:
           name: 26Home12-${{ matrix.archs }}
