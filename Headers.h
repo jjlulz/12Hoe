@@ -2,7 +2,7 @@
 #import <UIKit/UIKit.h>
 
 // iOS 12 rootful: no jailbreak root prefix. Kept as a macro so the generator source is unchanged.
-#define jbroot(path) (path)
+#define jbroot(...) (__VA_ARGS__)
 
 #define Home26Log(...) NSLog(@"[26Home12] " __VA_ARGS__)
 
